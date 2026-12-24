@@ -3,7 +3,7 @@
   "displayName": "Warden Scratchpad",
   "description": "A dedicated, JetBrains-inspired space for local filesystem-backed scratch files in Visual Studio Code.",
   "version": "1.0.0",
-  "publisher": "scratch-files",
+  "publisher": "warden",
   "license": "MIT",
   "repository": {
     "type": "git",
