@@ -25,11 +25,13 @@ A lightweight, JetBrains-inspired **Scratch Files** experience for Visual Studio
 
 ## Screenshots
 
-<!-- Replace placeholders below with screenshots captured from the Extension Development Host -->
+**Scratch Files sidebar** — nested folders, real files, native language tooling:
 
-| Scratch Files Sidebar | Creating a Scratch File |
+![Warden Scratchpad sidebar with nested scratch files and a TypeScript file open](resources/screenshots/explorer.png)
+
+| Creating a nested scratch file | Result |
 | :---: | :---: |
-| ![Scratch Files Explorer Placeholder](docs/screenshots/explorer-placeholder.png) | ![Create Scratch File Placeholder](docs/screenshots/create-file-placeholder.png) |
+| ![New Scratch File prompt with a nested path](resources/screenshots/create-file.png) | ![Newly created Python scratch file opened in the editor](resources/screenshots/file-created.png) |
 
 ---
 
