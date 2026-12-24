@@ -1,0 +1,272 @@
+{
+  "name": "warden-scratchpad",
+  "displayName": "Warden Scratchpad",
+  "description": "A dedicated, JetBrains-inspired space for local filesystem-backed scratch files in Visual Studio Code.",
+  "version": "1.0.0",
+  "publisher": "scratch-files",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#171e29",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "scratch",
+    "scratch files",
+    "scratchpad",
+    "notes",
+    "explorer",
+    "jetbrains"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "scratchFiles",
+          "title": "Warden Scratchpad",
+          "icon": "resources/scratch-files-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "scratchFiles": [
+        {
+          "id": "scratchFilesExplorer",
+          "name": "Warden Scratchpad",
+          "contextualTitle": "Warden Scratchpad"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "scratchFilesExplorer",
+        "contents": "No scratch files yet.\nCreate local scratch files in your dedicated scratch folder without cluttering your projects.\n[New Scratch File](command:scratchFiles.createFile)\n[New Scratch Folder](command:scratchFiles.createFolder)\n[Change Storage Location](command:scratchFiles.changeStorageLocation)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "scratchFiles.createFile",
+        "title": "New Scratch File",
+        "category": "Warden Scratchpad",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "scratchFiles.createUntitledFile",
+        "title": "New Untitled Scratch File",
+        "category": "Warden Scratchpad",
+        "icon": "$(file-add)"
+      },
+      {
+        "command": "scratchFiles.createFolder",
+        "title": "New Scratch Folder",
+        "category": "Warden Scratchpad",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "scratchFiles.openFile",
+        "title": "Open Scratch File",
+        "category": "Warden Scratchpad"
+      },
+      {
+        "command": "scratchFiles.rename",
+        "title": "Rename",
+        "category": "Warden Scratchpad",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "scratchFiles.delete",
+        "title": "Delete",
+        "category": "Warden Scratchpad",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "scratchFiles.revealInOS",
+        "title": "Reveal in File Manager",
+        "category": "Warden Scratchpad",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "scratchFiles.copyPath",
+        "title": "Copy Path",
+        "category": "Warden Scratchpad",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "scratchFiles.refresh",
+        "title": "Refresh",
+        "category": "Warden Scratchpad",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "scratchFiles.openStorage",
+        "title": "Open Storage Folder",
+        "category": "Warden Scratchpad",
+        "icon": "$(root-folder-opened)"
+      },
+      {
+        "command": "scratchFiles.changeStorageLocation",
+        "title": "Change Storage Location",
+        "category": "Warden Scratchpad",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "scratchFiles.focusExplorer",
+        "title": "Focus Scratch Files View",
+        "category": "Warden Scratchpad"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "scratchFiles.createFile",
+          "when": "view == scratchFilesExplorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "scratchFiles.createFolder",
+          "when": "view == scratchFilesExplorer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "scratchFiles.refresh",
+          "when": "view == scratchFilesExplorer",
+          "group": "navigation@3"
+        },
+        {
+          "command": "scratchFiles.createUntitledFile",
+          "when": "view == scratchFilesExplorer",
+          "group": "1_create@1"
+        },
+        {
+          "command": "scratchFiles.openStorage",
+          "when": "view == scratchFilesExplorer",
+          "group": "2_storage@1"
+        },
+        {
+          "command": "scratchFiles.changeStorageLocation",
+          "when": "view == scratchFilesExplorer",
+          "group": "2_storage@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "scratchFiles.createFile",
+          "when": "view == scratchFilesExplorer && viewItem == scratchFolder",
+          "group": "1_create@1"
+        },
+        {
+          "command": "scratchFiles.createUntitledFile",
+          "when": "view == scratchFilesExplorer && viewItem == scratchFolder",
+          "group": "1_create@2"
+        },
+        {
+          "command": "scratchFiles.createFolder",
+          "when": "view == scratchFilesExplorer && viewItem == scratchFolder",
+          "group": "1_create@3"
+        },
+        {
+          "command": "scratchFiles.openFile",
+          "when": "view == scratchFilesExplorer && viewItem == scratchFile",
+          "group": "1_open@1"
+        },
+        {
+          "command": "scratchFiles.revealInOS",
+          "when": "view == scratchFilesExplorer && (viewItem == scratchFile || viewItem == scratchFolder)",
+          "group": "2_reveal@1"
+        },
+        {
+          "command": "scratchFiles.copyPath",
+          "when": "view == scratchFilesExplorer && (viewItem == scratchFile || viewItem == scratchFolder)",
+          "group": "2_reveal@2"
+        },
+        {
+          "command": "scratchFiles.rename",
+          "when": "view == scratchFilesExplorer && (viewItem == scratchFile || viewItem == scratchFolder)",
+          "group": "3_modification@1"
+        },
+        {
+          "command": "scratchFiles.delete",
+          "when": "view == scratchFilesExplorer && (viewItem == scratchFile || viewItem == scratchFolder)",
+          "group": "3_modification@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "scratchFiles.openFile",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "scratchFiles.createFile",
+        "key": "ctrl+alt+shift+n",
+        "mac": "cmd+alt+shift+n"
+      },
+      {
+        "command": "scratchFiles.focusExplorer",
+        "key": "ctrl+alt+shift+s",
+        "mac": "cmd+alt+shift+s"
+      },
+      {
+        "command": "scratchFiles.rename",
+        "key": "f2",
+        "mac": "enter",
+        "when": "focusedView == scratchFilesExplorer"
+      },
+      {
+        "command": "scratchFiles.delete",
+        "key": "delete",
+        "mac": "cmd+backspace",
+        "when": "focusedView == scratchFilesExplorer"
+      }
+    ],
+    "configuration": {
+      "title": "Warden Scratchpad",
+      "properties": {
+        "scratchFiles.storageLocation": {
+          "type": "string",
+          "default": "~/.vscode-scratch",
+          "scope": "application",
+          "markdownDescription": "Directory path on disk where scratch files are stored. Supports `~` for the user home directory. Changing this setting switches to the new directory without moving or deleting existing files."
+        },
+        "scratchFiles.confirmDelete": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Ask for confirmation before deleting scratch files and empty folders. Non-empty folders always require confirmation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.mjs --production",
+    "package": "npm run build && node scripts/package-vsix.mjs",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "mocha --require tsx --require ./src/test/vscodeMock.ts \"src/test/**/*.test.ts\"",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.14.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "mocha": "^12.0.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}
