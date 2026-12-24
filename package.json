@@ -5,6 +5,14 @@
   "version": "1.0.0",
   "publisher": "scratch-files",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WardenStack/warden-scratchpad.git"
+  },
+  "homepage": "https://github.com/WardenStack/warden-scratchpad#readme",
+  "bugs": {
+    "url": "https://github.com/WardenStack/warden-scratchpad/issues"
+  },
   "icon": "resources/icon.png",
   "galleryBanner": {
     "color": "#171e29",
